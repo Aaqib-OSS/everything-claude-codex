@@ -151,6 +151,8 @@ cd ~/ecx && ./install.sh
 ~/ecx/bin/ecx --version
 ```
 
+在 macOS 和 Linux 上，如果安装程序已在 `PATH` 中的 `~/.local/bin` 目录创建了 `ecx` 链接，你也可以在任何目录直接运行 `ecx doctor` 和 `ecx --version`。
+
 在你的 vault 目录中打开 Claude Code 并输入 `/ecx:boot`。若想端到端体验两个 Agent 如何共享信息，请参考[首次交接指南](docs/first-handoff.md)。遇到问题？请参阅[故障排查](docs/troubleshooting.md)。
 
 **从旧版 ECX 升级？** 拉取最新代码后再次运行 `./install.sh`。每次安装都会移除 ECX 不再提供的部分（旧的 vault 搜索服务器及其夜间任务、AI 味防护、inbox 提醒、会话归档和自动允许读取 hooks，以及指向已迁出 skills 的链接），并逐条打印移除内容。`ecx duo` 已移至桌面应用。`--with-search` 现在用于设置 qmd 搜索（见上文“记忆级别”）；`--with-cron` 和 `--with-personal-os` 会被忽略并给出提示。

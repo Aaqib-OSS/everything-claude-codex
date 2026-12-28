@@ -152,6 +152,8 @@ Then check it and start:
 ~/ecx/bin/ecx --version
 ```
 
+On macOS and Linux, if the installer linked `ecx` into `~/.local/bin` on your `PATH`, you can also run `ecx doctor` and `ecx --version` from any folder.
+
 Open Claude Code in your vault and type `/ecx:boot`. To see two agents share a fact end to end, follow [your first handoff](docs/first-handoff.md). Something off? [Troubleshooting](docs/troubleshooting.md).
 
 **Coming from an older ECX?** Pull and run `./install.sh` again. Every install removes what ECX no longer ships (the old vault search servers and their nightly jobs, the AI-tell guard, inbox nudge, session archive and read auto-allow hooks, and skill links to skills that moved out) and prints each removal. `ecx duo` moved to the desktop app. `--with-search` now sets up qmd search (see Memory levels above); `--with-cron` and `--with-personal-os` are ignored with a note.
