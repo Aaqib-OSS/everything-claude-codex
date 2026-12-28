@@ -2,6 +2,7 @@
 
 | Page | For |
 |---|---|
+| [FAQ](faq.md) | Finding the active vault and choosing between shared notes, chat context and mail |
 | [Your first handoff](first-handoff.md) | Seeing Claude and Codex share a fact, five minutes after install |
 | [Claude Code or Codex? They fail differently](two-models-fail-differently.md) | What 6 hard SWE-bench issues showed about using both |
 | [Memory note review](memory-note-review-checklist.md) | Checking a stale decision in `.remember/hot.md` before the next session |
