@@ -10,6 +10,12 @@ import sys
 import time
 from collections import defaultdict
 
+# Windows pipes use the active code page by default, which cannot encode project names such as 東京.
+if os.name == "nt":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
 LOG = os.path.expanduser("~/.claude/metrics/usage.jsonl")
 days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 since = time.strftime("%Y-%m-%d", time.localtime(time.time() - days * 86400))
@@ -18,7 +24,7 @@ per_day = {}                                  # rows are cumulative: keep the la
 if not os.path.exists(LOG):
     print("No usage recorded yet. It fills in after your first Claude Code reply with ECX installed.")
     sys.exit(0)
-with open(LOG, errors="replace") as f:
+with open(LOG, encoding="utf-8", errors="replace") as f:
     for line in f:
         try:
             r = json.loads(line)
