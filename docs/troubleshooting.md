@@ -80,7 +80,7 @@ Start with doctor. It checks every part and prints the exact fix for anything th
 | `could not check that the vault repo is private` | The GitHub CLI is signed out or offline, or the remote is not on GitHub | Run `gh auth status` and sign in. For another host, check yourself that the repo is private |
 | `GitHub CLI signed in` | Phone sync checks the repo is private before each push, and skips the push when it can't | Install the GitHub CLI and run `gh auth login` |
 | `vault is on master (phone sync only runs there)` | Phone sync only runs on `master`. On any other branch it logs "skip: not on master" and never syncs | Rename the branch with `git branch -m master` in the vault, push `master`, and make it the default branch on GitHub |
-| `last sync: ...` | The last sync logged a conflict, failure, skip or refusal | Read `~/.vault-sync/sync.log` |
+| `last sync: ...` | A conflict, failure, skipped push, refusal, busy Git operation or missing vault is an error (✗); `(offline?)` pull/push failures are warnings (!) | Read `~/.vault-sync/sync.log`. Finish any pending merge or rebase; for an offline warning, the next reply tries again |
 
 ## Problems doctor can't see
 
